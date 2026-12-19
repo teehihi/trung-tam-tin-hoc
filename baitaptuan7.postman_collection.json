@@ -1,0 +1,117 @@
+{
+  "info": {
+    "name": "BaitapTuan7 - Trung tam Dao tao Tin hoc API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Kiểm tra trạng thái Server",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/health"
+      }
+    },
+    {
+      "name": "2. Lấy thông tin trung tâm",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/center"
+      }
+    },
+    {
+      "name": "3a. Lấy toàn bộ danh sách khóa học",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/courses"
+      }
+    },
+    {
+      "name": "3b. Lọc khóa học đang mở (status=true)",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/api/courses?status=true",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "courses"],
+          "query": [
+            {
+              "key": "status",
+              "value": "true"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "4a. Xem chi tiết khóa học (tồn tại)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/courses/1"
+      }
+    },
+    {
+      "name": "4b. Xem chi tiết khóa học (không tồn tại)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/courses/999"
+      }
+    },
+    {
+      "name": "5a. Tìm kiếm khóa học theo tên (React)",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/api/courses/search?name=React",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "courses", "search"],
+          "query": [
+            {
+              "key": "name",
+              "value": "React"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "5b. Tìm kiếm khóa học (không phân biệt hoa thường)",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/api/courses/search?name=react",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "courses", "search"],
+          "query": [
+            {
+              "key": "name",
+              "value": "react"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "5c. Tìm kiếm khóa học (không tìm thấy)",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/api/courses/search?name=Flutter",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "courses", "search"],
+          "query": [
+            {
+              "key": "name",
+              "value": "Flutter"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

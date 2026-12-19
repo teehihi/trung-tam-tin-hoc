@@ -4,6 +4,12 @@
   "description": "Backend API trung tâm đào tạo tin học bằng Node.js và Express",
   "main": "src/index.js",
   "type": "module",
+  "author": "Nguyễn Nhật Thiên (teehihi)",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/teehihi/trung-tam-tin-hoc.git"
+  },
   "scripts": {
     "start": "node src/index.js",
     "dev": "node --watch src/index.js"
